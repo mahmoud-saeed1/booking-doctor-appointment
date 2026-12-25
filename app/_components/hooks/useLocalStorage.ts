@@ -1,28 +1,33 @@
 "use client";
 
 import { useEffect, useState } from "react";
+
 export function useLocalStorage<T>(
   key: string,
   initialValue: T | (() => T)
 ): [T, React.Dispatch<React.SetStateAction<T>>] {
-  //? Initialize the state with the value from localStorage (if it exists), or the provided initial value.
-  const [value, setValue] = useState<T>(() => {
-    if (typeof window !== "undefined") {
-      const jsonValue = localStorage.getItem(key);
-      if (jsonValue != null) {
-        return JSON.parse(jsonValue) as T;
-      }
-    }
-    //? Handle if the initialValue is a function (lazy initialization)
-    return initialValue instanceof Function ? initialValue() : initialValue;
-  });
+  const [value, setValue] = useState<T>(initialValue);
+  const [isLoaded, setIsLoaded] = useState(false);
 
-  //? Sync the state to localStorage whenever the value changes
+  //? Read after the first render, so the server and the browser draw the same HTML.
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null) {
+        setValue(JSON.parse(saved) as T);
+      }
+    } catch {
+      //? Broken or blocked storage: keep the initial value.
+    }
+    setIsLoaded(true);
+  }, [key]);
+
+  //? Save changes, but never overwrite the stored value before it is read.
+  useEffect(() => {
+    if (isLoaded) {
       localStorage.setItem(key, JSON.stringify(value));
     }
-  }, [key, value]);
+  }, [key, value, isLoaded]);
 
   return [value, setValue];
 }

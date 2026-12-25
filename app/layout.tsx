@@ -1,5 +1,4 @@
-"use client";
-
+import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Header from "./_components/Header";
 import Footer from "./_components/Footer";
@@ -8,6 +7,12 @@ import { MenuFavoriteProvider } from "./_context/MenuFavoriteContext";
 
 const inter = Inter({ subsets: ["latin"] });
 
+export const metadata: Metadata = {
+  title: "Doctor Appointment Booking",
+  description:
+    "Find a doctor by specialty or name, save favourites and book an appointment.",
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -15,11 +20,6 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <meta
-        name="description"
-        content="Atsha strives to present you with an unforgettable  experience that satisfies your plate with delicious cuisines and good vibes only."
-      ></meta>
-      <title>Booking-Appointment</title>
       <body className={inter.className}>
         <MenuFavoriteProvider>
           <Header />
