@@ -41,7 +41,7 @@ const Footer = () => {
                 {DoctorsSpecialties.map((specialty) => (
                   <li key={specialty.id}>
                     <Link
-                      href={"search/" + specialty.specialty}
+                      href={"/search/" + specialty.specialty}
                       className="text-gray-700 transition hover:text-teal-600"
                       aria-label={`Search for ${specialty.specialty} doctors`}
                     >

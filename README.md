@@ -1,6 +1,6 @@
 # Doctor Appointment Booking
 
-Find a doctor by specialty or name, save favourites and book an appointment. Built with Next.js 14 and TypeScript.
+Find a doctor by specialty or name, save favourites and book an appointment. Built with Next.js 15 and TypeScript.
 
 **[Open the live demo](https://booking-doctor-appointment.vercel.app/)**
 

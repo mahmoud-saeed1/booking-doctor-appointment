@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import { DoctorsData } from "@/app/_data";
 import { IDoctorData } from "@/app/_interfaces";
 import DoctorImage from "../_components/DoctorImage";
@@ -7,7 +8,8 @@ import SuggestedDoctors from "../_components/SuggestedDoctors";
 import DoctorBody from "../_components/DoctorBody";
 import "./index.css";
 
-const Details = ({ params }: { params: { recordId: string } }) => {
+const Details = () => {
+  const params = useParams<{ recordId: string }>();
   const [doctorData, setDoctorData] = useState<IDoctorData | null>(null);
   const [suggestedDoctors, setSuggestedDoctors] = useState<IDoctorData[]>([]);
 

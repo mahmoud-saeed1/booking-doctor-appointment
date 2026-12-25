@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import { useParams } from "next/navigation";
 import DoctorCard from "@/app/_components/DoctorCard";
 import { DoctorsData } from "@/app/_data";
 import { IDoctorData } from "@/app/_interfaces";
@@ -9,11 +10,8 @@ import Pagination from "@/app/_components/Pagination";
 //? Number of items per page
 const ITEMS_PER_PAGE = 6;
 
-interface SearchProps {
-  params: { categoryName: string };
-}
-
-const Search = ({ params }: SearchProps) => {
+const Search = () => {
+  const params = useParams<{ categoryName: string }>();
   /*~~~~~~~~$ States $~~~~~~~~*/
   const [category, setCategory] = useState(params.categoryName);
 
